@@ -1,0 +1,29 @@
+# Google App Engine Configuration for Angular Frontend
+runtime: nodejs20
+
+# The frontend is the default service
+service: default
+
+handlers:
+# Serve the browser application as static files
+- url: /(.*\..+)$
+  static_files: dist/TeethCore/browser/\1
+  upload: dist/TeethCore/browser/(.*\..+)$
+  secure: always
+
+# Catch-all handler for Angular's single page application routing
+- url: /.*
+  static_files: dist/TeethCore/browser/index.html
+  upload: dist/TeethCore/browser/index.html
+  secure: always
+
+# Define files to ignore during upload
+skip_files:
+- ^node_modules/.*
+- ^src/.*
+- ^e2e/.*
+- ^\.git/.*
+- ^\.vscode/.*
+- ^\.idea/.*
+- ^.*\.md$
+- ^.*\.spec\.ts$

@@ -1,0 +1,6 @@
+# Ignorar todo por defecto para optimizar la subida a App Engine
+*
+
+# Excepciones: Solo subir la carpeta de producción y la configuración
+!dist/
+!app.yaml

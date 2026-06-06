@@ -1,0 +1,30 @@
+# Google App Engine Configuration for FastAPI Backend
+runtime: python311
+
+# The backend runs as an independent service
+service: backend
+
+# Entrypoint for FastAPI
+entrypoint: gunicorn -w 4 -k uvicorn.workers.UvicornWorker app.main:app
+
+# Define basic environment variables (It is recommended to use Secret Manager for sensitive info)
+env_variables:
+  APP_ENV: "production"
+  # DB_DRIVER: "mysql+asyncmy"
+  # DB_HOST: "..."
+  # DB_PORT: "3306"
+  # DB_USER: "..."
+  # DB_PASSWORD: "..."
+  # DB_NAME: "teethcore"
+
+# Define files to ignore during upload
+skip_files:
+- ^env/.*
+- ^venv/.*
+- ^\.venv/.*
+- ^__pycache__/.*
+- ^\.pytest_cache/.*
+- ^\.git/.*
+- ^\.env$
+- ^.*\.db$
+- ^tests/.*

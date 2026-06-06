@@ -1,0 +1,28 @@
+# Ignorar archivos y directorios de desarrollo para App Engine
+
+.gcloudignore
+.git
+.gitignore
+.env
+
+# Entornos virtuales de Python
+env/
+venv/
+.venv/
+ENV/
+
+# Cachés y compilados de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Pruebas y configuración local
+tests/
+*.db
+.coverage
+
+# Entornos e IDEs
+.vscode/
+.idea/

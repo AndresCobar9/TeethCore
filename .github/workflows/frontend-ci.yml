@@ -1,0 +1,59 @@
+name: Frontend CI/CD to App Engine
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'TeethCore/**'
+      - '.github/workflows/frontend-ci.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'TeethCore/**'
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    
+    # Required for Workload Identity Federation
+    permissions:
+      contents: 'read'
+      id-token: 'write'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: TeethCore/package-lock.json
+
+      - name: Install dependencies
+        working-directory: ./TeethCore
+        run: npm ci
+
+      - name: Build Angular app
+        working-directory: ./TeethCore
+        run: npm run build -- --configuration=production
+
+      # Only deploy on pushes to main, not on PRs
+      - name: Authenticate to Google Cloud
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+
+      - name: Deploy to App Engine
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: google-github-actions/deploy-appengine@v2
+        with:
+          working_directory: ./TeethCore
+          deliverables: app.yaml
+          project_id: ${{ vars.GCP_PROJECT_ID }}

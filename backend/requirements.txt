@@ -1,0 +1,31 @@
+# =============================================================================
+# TeethCore Backend — Production Dependencies
+# =============================================================================
+
+# Framework
+fastapi==0.115.12
+uvicorn[standard]==0.34.3
+
+# ORM & Database
+sqlalchemy[asyncio]==2.0.41
+alembic==1.16.1
+
+# Database Drivers
+asyncmy==0.2.10            # MySQL async driver (Cloud SQL)
+aiomysql==0.2.0            # MySQL async alternative
+aiosqlite==0.21.0          # SQLite async driver (local development)
+pymysql==1.1.1             # MySQL sync driver (for scripts/migrations)
+cryptography==48.0.0       # Required for MySQL SSL connections
+
+# Validation & Settings
+pydantic==2.11.3
+email-validator==2.3.0
+pydantic-settings==2.9.1
+
+# Security
+python-jose[cryptography]==3.4.0
+bcrypt==4.2.1
+python-multipart==0.0.20
+
+# Utilities
+python-dotenv==1.1.0
